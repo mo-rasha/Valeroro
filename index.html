@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💘</title>
+<style>
+body {
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f7c6d0;
+    font-family: Arial, sans-serif;
+}
+.card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 15px;
+    text-align: center;
+    width: 90%;
+    max-width: 360px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+h1 { font-size: 22px; margin-bottom: 25px; }
+button {
+    padding: 12px 28px;
+    font-size: 18px;
+    border-radius: 8px;
+    border: none;
+}
+#yes { background: #e63946; color: white; }
+#no { position: absolute; background: white; border: 2px solid #333; }
+</style>
+</head>
+<body>
+<div class="card">
+    <h1>Roro,<br>will you be my Valentine? ❤️</h1>
+    <button id="yes" onclick="goYes()">YES</button>
+    <button id="no">NO</button>
+</div>
+<script>
+const noBtn = document.getElementById("no");
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+function moveNo() {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 120);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+function goYes() {
+    window.location.href = "yay.html";
+}
+</script>
+</body>
+</html>

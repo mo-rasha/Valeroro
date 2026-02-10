@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YAY ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f7c6d0;
+    font-family: Arial, sans-serif;
+}
+
+.card {
+    background: white;
+    padding: 25px 20px;
+    border-radius: 15px;
+    text-align: center;
+    width: 90%;
+    max-width: 360px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    z-index: 10;
+}
+
+h1 { font-size: 28px; margin-bottom: 10px; }
+p { font-size: 16px; margin: 10px 0; }
+
+video {
+    width: 100%;
+    border-radius: 12px;
+    margin: 15px 0;
+}
+
+.heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-120vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- موسيقى -->
+<audio id="music" autoplay loop>
+    <source src="vale.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+    <h1>💖 YAY!!! 💖</h1>
+    <p>Best decision ever 😘</p>
+
+    <video controls autoplay muted loop>
+        <source src="valentine.mp4" type="video/mp4">
+    </video>
+
+    <p>I love you ❤️</p>
+</div>
+
+<script>
+// تشغيل الموسيقى بعد أي لمسة (حل مشكلة الموبايل)
+document.body.addEventListener("click", () => {
+    document.getElementById("music").play();
+}, { once: true });
+
+// توليد القلوب الطايرة
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
